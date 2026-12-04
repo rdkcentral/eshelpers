@@ -101,7 +101,9 @@ namespace packagemanager
 
         virtual Result Lock(const std::string &packageId, const std::string &version, std::string &unpackedPath, ConfigMetaData &configMetadata, NameValues &additionalLocks) = 0;
         virtual Result Unlock(const std::string &packageId, const std::string &version) { return SUCCESS; }
-
+        // Return resolved dependency ID/version pairs without locking packages.
+        // SUCCESS with an empty list means no package dependencies; failures clear the output.
+        virtual Result PackagesRequired(const std::string &packageId, const std::string &version, NameValues &packages) = 0;
         virtual Result GetFileMetadata(const std::string &fileLocator, std::string &packageId, std::string &version, ConfigMetaData &configMetadata) { return SUCCESS; }
 
         virtual Result GetInstalledPackageMetadata(const std::string &packageId, const std::string &version, std::string &config) { return SUCCESS; }
